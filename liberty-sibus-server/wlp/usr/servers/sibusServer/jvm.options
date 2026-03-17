@@ -1,0 +1,9 @@
+# Memory settings
+-Xms512m
+-Xmx512m
+-XX:MaxMetaspaceSize=512m
+
+# Garbage Collection
+-XX:+UseG1GC
+-XX:MaxGCPauseMillis=200
+

@@ -1,0 +1,56 @@
+# Liberty Server Runtime Files
+wlp/usr/servers/*/logs/
+wlp/usr/servers/*/workarea/
+wlp/usr/servers/*/apps/
+wlp/usr/servers/*/dropins/
+wlp/usr/servers/*/tranlog/
+
+# Generated SSL Certificates (regenerate for each environment)
+*.p12
+*.jks
+*.cer
+*.crt
+*.key
+*.pem
+
+# Keep the security directory structure but ignore generated files
+!wlp/usr/servers/*/resources/security/.gitkeep
+
+# IDE Files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Build artifacts
+target/
+build/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+*.log.*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Environment specific
+.env
+.env.local
+local.properties

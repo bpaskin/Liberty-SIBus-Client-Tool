@@ -1,0 +1,2 @@
+# This file ensures the security directory is tracked in git
+# Actual certificate files are ignored via .gitignore

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="Liberty SIBus Server with SSL">
+
+    <!-- Enable Liberty features -->
+    <featureManager>
+        <feature>messagingServer-3.0</feature>
+        <feature>messagingClient-3.0</feature>
+        <feature>transportSecurity-1.0</feature>
+        <feature>restConnector-2.0</feature>
+        <feature>appSecurity-5.0</feature>
+        <feature>monitor-1.0</feature>
+        <feature>mpMetrics-5.1</feature>
+    </featureManager>
+
+    <!-- Basic server configuration -->
+    <httpEndpoint id="defaultHttpEndpoint"
+                  host="*"
+                  httpPort="9080"
+                  httpsPort="9443">
+        <tcpOptions soReuseAddr="true"/>
+    </httpEndpoint>
+
+    <!-- SSL Configuration -->
+    <keyStore id="defaultKeyStore" 
+              location="${server.config.dir}/resources/security/key.p12" 
+              type="PKCS12" 
+              password="{aes}ARD0WBLdznckLEcg5wxKj+PamOlimnpGTiA/8tOazPaFV+R48Cd4Ee18S1efax2ktimw90nEEOcjmNBrOs2OfXLVJ7ZHBFfxaP6I6G2t72+ZKDf7OpGny+oR9ryHxmiPvEa5nXCQQDQL14w=" />
+    
+    <keyStore id="defaultTrustStore" 
+              location="${server.config.dir}/resources/security/trust.p12" 
+              type="PKCS12" 
+              password="{aes}ARD0WBLdznckLEcg5wxKj+PamOlimnpGTiA/8tOazPaFV+R48Cd4Ee18S1efax2ktimw90nEEOcjmNBrOs2OfXLVJ7ZHBFfxaP6I6G2t72+ZKDf7OpGny+oR9ryHxmiPvEa5nXCQQDQL14w=" />
+
+    <ssl id="defaultSSLConfig" 
+         keyStoreRef="defaultKeyStore" 
+         trustStoreRef="defaultTrustStore"
+         sslProtocol="TLSv1.2"
+         clientAuthenticationSupported="false"/>
+
+    <!-- Administrator role for REST connector -->
+    <quickStartSecurity userName="admin" userPassword="{aes}ARD0WBLdznckLEcg5wxKj+PamOlimnpGTiA/8tOazPaFV+R48Cd4Ee18S1efax2ktimw90nEEOcjmNBrOs2OfXLVJ7ZHBFfxaP6I6G2t72+ZKDf7OpGny+oR9ryHxmiPvEa5nXCQQDQL14w=" />
+    
+    <administrator-role>
+        <user>admin</user>
+    </administrator-role>
+
+    <!-- REST Connector Configuration -->
+    <remoteFileAccess>
+        <writeDir>${server.config.dir}</writeDir>
+    </remoteFileAccess>
+
+    <!-- Service Integration Bus Configuration -->
+    <messagingEngine id="defaultME">
+        <queue id="SAMPLE.QUEUE" 
+               maxQueueDepth="50000"
+               maintainStrictOrder="true"/>
+        
+        <queue id="MONITOR.QUEUE" 
+               maxQueueDepth="10000"/>
+        
+        <topicSpace id="SAMPLE.TOPIC.SPACE"/>
+    </messagingEngine>
+
+    <!-- JMS Connection Factory for SSL -->
+    <jmsConnectionFactory id="SIBusConnectionFactory" 
+                          jndiName="jms/SIBusConnectionFactory">
+        <properties.wasJms 
+            remoteServerAddress="localhost:7276:BootstrapBasicMessaging"
+            userName="admin"
+            password="{aes}ARD0WBLdznckLEcg5wxKj+PamOlimnpGTiA/8tOazPaFV+R48Cd4Ee18S1efax2ktimw90nEEOcjmNBrOs2OfXLVJ7ZHBFfxaP6I6G2t72+ZKDf7OpGny+oR9ryHxmiPvEa5nXCQQDQL14w="/>
+    </jmsConnectionFactory>
+
+    <!-- JMS Queue definitions -->
+    <jmsQueue id="sampleQueue" 
+              jndiName="jms/SampleQueue">
+        <properties.wasJms 
+            queueName="SAMPLE.QUEUE"
+            deliveryMode="Persistent"/>
+    </jmsQueue>
+
+    <jmsQueue id="monitorQueue" 
+              jndiName="jms/MonitorQueue">
+        <properties.wasJms 
+            queueName="MONITOR.QUEUE"
+            deliveryMode="Persistent"/>
+    </jmsQueue>
+
+    <!-- JMS Topic definition -->
+    <jmsTopic id="sampleTopic" 
+              jndiName="jms/SampleTopic">
+        <properties.wasJms 
+            topicSpace="SAMPLE.TOPIC.SPACE"
+            topicName="sample/topic"/>
+    </jmsTopic>
+
+    <!-- JMS Activation Spec for MDBs -->
+    <jmsActivationSpec id="sampleActivationSpec">
+        <properties.wasJms 
+            destinationRef="sampleQueue"
+            destinationType="javax.jms.Queue"
+            maxConcurrency="10"/>
+    </jmsActivationSpec>
+
+    <!-- Logging Configuration -->
+    <logging 
+        traceSpecification="*=info:com.ibm.ws.sib.*=all"
+        maxFileSize="20"
+        maxFiles="10"
+        traceFormat="BASIC"/>
+
+    <!-- Application Monitor -->
+    <applicationMonitor updateTrigger="polled" pollingRate="500ms"/>
+
+    <!-- Enable CORS for REST API access -->
+    <cors domain="/ibm/api"
+          allowedOrigins="*"
+          allowedMethods="GET, POST, PUT, DELETE, OPTIONS"
+          allowedHeaders="*"
+          allowCredentials="true"
+          maxAge="3600"/>
+
+</server>

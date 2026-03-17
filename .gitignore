@@ -1,0 +1,54 @@
+# Compiled class files
+*.class
+target/
+*.jar
+*.war
+*.ear
+
+# Log files
+logs/
+*.log
+*.log.*
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# SSL certificates (should be environment-specific)
+# Uncomment if you don't want to commit truststore
+# src/main/resources/*.p12
+# src/main/resources/*.jks
+# src/main/resources/*.cer
+*.p12
+*.jks
+*.cer
+
+# Environment specific
+.env
+.env.local
+local.properties
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Mac
+.DS_Store
